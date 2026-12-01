@@ -2,6 +2,10 @@
 
 Game chạy vô tận ba làn trong ga metro, phát triển bằng Unity và C#. Dự án thuộc môn Đồ án tương tác đối tượng trong MTA, lớp TH29.13.
 
+## Bản chơi trên trình duyệt
+
+[Bản Web Coin Runner 3D](https://tran-tuan-0304.github.io/coin-runner-3d/) mở được sau khi bật GitHub Pages từ nhánh gh-pages. Trên điện thoại, mở bằng Chrome trên Android hoặc Safari trên iPhone và xoay ngang để dễ quan sát đường chạy.
+
 ## Chạy dự án
 
 1. Clone repo hoặc tải mã nguồn rồi giải nén.
@@ -11,13 +15,15 @@ Game chạy vô tận ba làn trong ga metro, phát triển bằng Unity và C#.
 
 ## Điều khiển
 
-| Thao tác | Phím |
-| --- | --- |
-| Đổi làn | A / D hoặc ← / → |
-| Nhảy qua rào vàng | Space, W hoặc ↑ |
-| Trượt dưới thanh xanh | S hoặc ↓ |
-| Tạm dừng hoặc tiếp tục | P hoặc Esc |
-| Chơi lại khi kết thúc | R hoặc nút Run Again |
+| Thao tác | Bàn phím | Cảm ứng |
+| --- | --- | --- |
+| Đổi làn | A / D hoặc ← / → | Vuốt trái / phải |
+| Nhảy qua rào vàng | Space, W hoặc ↑ | Vuốt lên |
+| Trượt dưới thanh xanh | S hoặc ↓ | Vuốt xuống |
+| Tạm dừng hoặc tiếp tục | P hoặc Esc | Nút Pause / Resume |
+| Chơi lại khi kết thúc | R hoặc nút Run Again | Nút Run Again |
+
+Ga tập tự hiển thị hướng dẫn theo bàn phím hoặc thao tác cảm ứng đang dùng.
 
 Điểm bằng phần nguyên của quãng đường cộng 10 điểm cho mỗi xu. **Settings** ở menu chính và màn hình Pause cho phép chỉnh riêng nhạc và hiệu ứng.
 

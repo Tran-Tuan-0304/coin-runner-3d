@@ -16,6 +16,7 @@ public sealed class RunnerPractice : MonoBehaviour
     [SerializeField] private TMP_Text details;
 
     private int currentStep = -1;
+    private bool showsTouchControls;
 
     public void SetVisible(bool visible)
     {
@@ -27,21 +28,29 @@ public sealed class RunnerPractice : MonoBehaviour
     {
         int step = playerZ < LaneObstacleZ + 2f ? 0 :
             playerZ < JumpObstacleZ + 2f ? 1 : playerZ < SlideObstacleZ + 2f ? 2 : 3;
-        if (step == currentStep) return;
+        bool hasTouch = PlayerController.UsesTouchControls;
+        if (step == currentStep && hasTouch == showsTouchControls) return;
+        showsTouchControls = hasTouch;
         currentStep = step;
         switch (step)
         {
             case 0:
                 title.text = "1 / 3   CHANGE LANES";
-                details.text = "Press A / D or Left / Right. Follow the coins past the red crate.";
+                details.text = hasTouch
+                    ? "Swipe left or right. Follow the coins past the red crate."
+                    : "Press A / D or Left / Right. Follow the coins past the red crate.";
                 break;
             case 1:
                 title.text = "2 / 3   JUMP";
-                details.text = "Press Space when your feet reach the gold line.";
+                details.text = hasTouch
+                    ? "Swipe up when your feet reach the gold line."
+                    : "Press Space when your feet reach the gold line.";
                 break;
             case 2:
                 title.text = "3 / 3   SLIDE";
-                details.text = "Press S or Down at the teal line to go under the gate.";
+                details.text = hasTouch
+                    ? "Swipe down at the teal line to go under the gate."
+                    : "Press S or Down at the teal line to go under the gate.";
                 break;
             default:
                 title.text = "PRACTICE COMPLETE";

@@ -50,6 +50,8 @@ public class GameManager : MonoBehaviour
     private float elapsed;
     private int meters;
     private bool uiDirty = true;
+    private TMP_Text controlsHint;
+    private string keyboardHint;
 
     void Awake()
     {
@@ -63,6 +65,8 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        if (hintRoot != null && hintRoot.TryGetComponent(out controlsHint))
+            keyboardHint = controlsHint.text;
         startZ = player.transform.position.z;
         player.forwardSpeed = baseSpeed;
         if (menuBestText != null)
@@ -108,6 +112,14 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (controlsHint != null)
+        {
+            string hint = PlayerController.UsesTouchControls
+                ? "SWIPE LEFT / RIGHT TO MOVE     UP TO JUMP     DOWN TO SLIDE"
+                : keyboardHint;
+            if (controlsHint.text != hint) controlsHint.text = hint;
+        }
+
         Keyboard keyboard = Keyboard.current;
         bool pausePressed = keyboard != null &&
             (keyboard.pKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame);

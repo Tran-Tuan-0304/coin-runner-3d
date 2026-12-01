@@ -1,5 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.UI;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 public class PlayerController : MonoBehaviour
@@ -31,6 +36,12 @@ public class PlayerController : MonoBehaviour
     private float jumpBufferUntil = -1f;
     private float slideBufferUntil = -1f;
 
+    public static bool UsesTouchControls { get; private set; }
+
+    private readonly List<RaycastResult> touchHits = new();
+    private Vector2 swipeStart;
+    private bool trackingSwipe;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -47,34 +58,97 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        Keyboard keyboard = Keyboard.current;
+        TouchControl touch = Touchscreen.current?.primaryTouch;
+        if (touch?.press.wasPressedThisFrame == true)
+            UsesTouchControls = true;
+        else if (keyboard?.anyKey.wasPressedThisFrame == true)
+            UsesTouchControls = false;
+
         if (GameManager.Instance != null && !GameManager.Instance.isPlaying)
         {
             jumpBufferUntil = -1f;
             slideBufferUntil = -1f;
+            trackingSwipe = false;
             return;
         }
 
-        Keyboard kb = Keyboard.current;
-        if (kb == null) return;
+        if (keyboard != null)
+        {
+            int lane = currentLane;
+            if (keyboard.aKey.wasPressedThisFrame || keyboard.leftArrowKey.wasPressedThisFrame)
+                lane = Mathf.Max(lane - 1, -1);
+            if (keyboard.dKey.wasPressedThisFrame || keyboard.rightArrowKey.wasPressedThisFrame)
+                lane = Mathf.Min(lane + 1, 1);
+            ChangeLane(lane);
+            if (keyboard.spaceKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame ||
+                keyboard.upArrowKey.wasPressedThisFrame)
+                jumpBufferUntil = Time.time + 0.14f;
+            if (keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame)
+                slideBufferUntil = Time.time + 0.14f;
+        }
 
-        int previousLane = currentLane;
-        if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame)
+        ReadSwipe(touch);
+    }
+
+    private void ReadSwipe(TouchControl touch)
+    {
+        if (touch == null)
         {
-            currentLane = Mathf.Max(currentLane - 1, -1);
+            trackingSwipe = false;
+            return;
         }
-        if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame)
+
+        Vector2 position = touch.position.ReadValue();
+        if (touch.press.wasPressedThisFrame)
         {
-            currentLane = Mathf.Min(currentLane + 1, 1);
+            swipeStart = touch.startPosition.ReadValue();
+            trackingSwipe = !IsOverControl(swipeStart);
         }
-        if (currentLane != previousLane) GameManager.Instance?.Audio?.Play(RunnerAudio.Cue.Lane);
-        if (kb.spaceKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame)
+
+        if (touch.phase.ReadValue() == TouchPhase.Canceled)
         {
-            jumpBufferUntil = Time.time + 0.14f;
+            trackingSwipe = false;
+            return;
         }
-        if (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame)
+
+        if (!trackingSwipe) return;
+        Vector2 movement = position - swipeStart;
+        float horizontal = Mathf.Abs(movement.x);
+        float vertical = Mathf.Abs(movement.y);
+        float threshold = Mathf.Max(28f, Mathf.Min(Screen.width, Screen.height) * 0.07f);
+        if (Mathf.Max(horizontal, vertical) >= threshold)
         {
-            slideBufferUntil = Time.time + 0.14f;
+            trackingSwipe = false;
+            if (horizontal >= vertical)
+                ChangeLane(currentLane + (movement.x > 0f ? 1 : -1));
+            else if (movement.y > 0f)
+                jumpBufferUntil = Time.time + 0.14f;
+            else
+                slideBufferUntil = Time.time + 0.14f;
         }
+        else if (!touch.press.isPressed)
+        {
+            trackingSwipe = false;
+        }
+    }
+
+    private bool IsOverControl(Vector2 position)
+    {
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem == null) return false;
+        eventSystem.RaycastAll(new PointerEventData(eventSystem) { position = position }, touchHits);
+        bool overControl = touchHits.Exists(hit => hit.gameObject.GetComponentInParent<Selectable>() != null);
+        touchHits.Clear();
+        return overControl;
+    }
+
+    private void ChangeLane(int lane)
+    {
+        lane = Mathf.Clamp(lane, -1, 1);
+        if (lane == currentLane) return;
+        currentLane = lane;
+        GameManager.Instance?.Audio?.Play(RunnerAudio.Cue.Lane);
     }
 
     bool IsGrounded()
