@@ -11,6 +11,7 @@ public sealed class RunnerPractice : MonoBehaviour
     public const float JumpMarkerZ = 37f;
     public const float SlideMarkerZ = 73f;
 
+    [Header("Bảng hướng dẫn trong ga tập")]
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text details;
@@ -53,9 +54,15 @@ public sealed class RunnerPractice : MonoBehaviour
                     : "Press S or Down at the teal line to go under the gate.";
                 break;
             default:
-                title.text = "PRACTICE COMPLETE";
-                details.text = "The next section speeds up. Keep running and collect coins.";
+                title.text = "REACH THE EXIT";
+                details.text = "Keep running to the end of the practice station.";
                 break;
         }
+    }
+
+    public void ShowComplete()
+    {
+        title.text = "PRACTICE COMPLETE";
+        details.text = "The next section speeds up. Keep running and collect coins.";
     }
 }

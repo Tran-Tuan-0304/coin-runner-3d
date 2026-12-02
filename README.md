@@ -4,7 +4,7 @@ Game chạy vô tận ba làn trong ga metro, phát triển bằng Unity và C#.
 
 ## Bản chơi trên trình duyệt
 
-[Bản Web Coin Runner 3D](https://tran-tuan-0304.github.io/coin-runner-3d/) mở được sau khi bật GitHub Pages từ nhánh gh-pages. Trên điện thoại, mở bằng Chrome trên Android hoặc Safari trên iPhone và xoay ngang để dễ quan sát đường chạy.
+[Bản Web Coin Runner 3D](https://tran-tuan-0304.github.io/coin-runner-3d/) chạy trên GitHub Pages. Trên điện thoại, mở bằng Chrome trên Android hoặc Safari trên iPhone và xoay ngang để dễ quan sát đường chạy.
 
 ## Chạy dự án
 
@@ -27,6 +27,15 @@ Ga tập tự hiển thị hướng dẫn theo bàn phím hoặc thao tác cảm
 
 Điểm bằng phần nguyên của quãng đường cộng 10 điểm cho mỗi xu. **Settings** ở menu chính và màn hình Pause cho phép chỉnh riêng nhạc và hiệu ứng.
 
+## Đường chạy và vật phẩm
+
+Có bốn mẫu đường chạy thường. Hai mẫu mới có xe đẩy bảo trì và rào công trường. Game tránh lặp ngay mẫu vừa xuất hiện. Ga tập hướng dẫn cách đổi làn, nhảy và trượt.
+
+- **Khiên** đỡ một cú va chạm trong vòng 12 giây.
+- **Xu ×2** nhân đôi lượng xu nhặt được trong 10 giây.
+
+HUD hiển thị số giây còn lại của từng hiệu ứng.
+
 ## Cấu trúc
 
 - `Assets/Scenes/Main.unity` — Cảnh chính và giao diện.
@@ -34,4 +43,4 @@ Ga tập tự hiển thị hướng dẫn theo bàn phím hoặc thao tác cảm
 - `Assets/Metro` — Prefab nhân vật, đoạn đường, ga hướng dẫn, mesh, vật liệu và âm thanh.
 - `Packages` và `ProjectSettings` — Cấu hình và phụ thuộc của dự án Unity.
 
-Trong Hierarchy, mở **TrackSpawner → Editor Preview** để xem hai đoạn ga mẫu trước khi Play.
+Trong Hierarchy, mở **Gameplay → TrackSpawner → Editor Preview** để xem hai mẫu đường mới trước khi Play. Hai nhóm còn lại là **Environment** và **Interface**. Trong Project, mở **Assets → Metro → Prefabs** để xem các thư mục **Characters**, **Practice**, **Track**, **Obstacles** và **PowerUps**.

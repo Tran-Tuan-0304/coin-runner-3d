@@ -13,22 +13,23 @@ public class GameManager : MonoBehaviour
     private static bool restartPractice;
     private const string PracticeKey = "Metro.PracticeComplete";
 
-    [Header("Tham chiếu")]
+    [Header("Nhân vật và bộ đếm")]
     public PlayerController player;
     public TMP_Text coinText;
     public TMP_Text distanceText;
     public TMP_Text scoreText;
+    [Header("Màn hình kết thúc")]
     public GameObject gameOverPanel;
     public TMP_Text finalScoreText;
 
-    [Header("Menu và Pause")]
+    [Header("Menu và màn hình tạm dừng")]
     public GameObject menuPanel;
     public TMP_Text menuBestText;
     public GameObject hudRoot;
     public GameObject pausePanel;
     public GameObject hintRoot;
 
-    [Header("Practice and audio")]
+    [Header("Đường chạy, ga tập và âm thanh")]
     [SerializeField] private TrackSpawner track;
     [SerializeField] private RunnerPractice practice;
     [SerializeField] private RunnerSettings settings;
@@ -36,6 +37,23 @@ public class GameManager : MonoBehaviour
     public RunnerAudio Audio => audioPlayer;
     private bool training;
     private bool preparedPractice;
+    private float practiceClearUntil = -1f;
+    private bool SettingsOpen => settings != null && settings.IsOpen;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRunState()
+    {
+        Instance = null;
+        skipMenu = false;
+        restartPractice = false;
+    }
+
+    [Header("Vật phẩm hỗ trợ")]
+    [SerializeField] private TMP_Text powerUpText;
+    private float shieldUntil;
+    private float doubleCoinsUntil;
+    private int displayedShield = -1;
+    private int displayedDoubleCoins = -1;
 
     [Header("Tốc độ")]
     public float baseSpeed = 8f;
@@ -96,7 +114,7 @@ public class GameManager : MonoBehaviour
 
     private void BeginFromMenu(bool practiceRequested)
     {
-        if (state != RunState.Menu || (settings != null && settings.IsOpen)) return;
+        if (state != RunState.Menu || SettingsOpen) return;
         if (preparedPractice != (practiceRequested && track != null && track.HasPracticeRoute))
             PrepareRoute(practiceRequested);
         SetState(RunState.Running);
@@ -124,7 +142,7 @@ public class GameManager : MonoBehaviour
         bool pausePressed = keyboard != null &&
             (keyboard.pKey.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame);
 
-        if (settings != null && settings.IsOpen)
+        if (SettingsOpen)
         {
             if (pausePressed)
             {
@@ -162,7 +180,8 @@ public class GameManager : MonoBehaviour
             if (playerZ >= RunnerPractice.FinishZ)
             {
                 training = false;
-                practice?.SetVisible(false);
+                practiceClearUntil = Time.time + 3f;
+                practice?.ShowComplete();
                 PlayerPrefs.SetInt(PracticeKey, 1);
                 PlayerPrefs.Save();
                 audioPlayer?.Play(RunnerAudio.Cue.PracticeClear);
@@ -170,6 +189,11 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            if (practiceClearUntil >= 0f && Time.time >= practiceClearUntil)
+            {
+                practiceClearUntil = -1f;
+                practice?.SetVisible(false);
+            }
             elapsed += Time.deltaTime;
             player.forwardSpeed = Mathf.Min(baseSpeed + acceleration * elapsed, maxSpeed);
         }
@@ -193,16 +217,71 @@ public class GameManager : MonoBehaviour
 
     public void Resume()
     {
-        if (state == RunState.Paused) SetState(RunState.Running);
+        if (state == RunState.Paused && !SettingsOpen) SetState(RunState.Running);
     }
 
     public bool AddCoin(int amount)
     {
         if (!isPlaying) return false;
-        coins += amount;
+        coins += amount * (doubleCoinsUntil > Time.time ? 2 : 1);
         audioPlayer?.Play(RunnerAudio.Cue.Coin);
         uiDirty = true;
         return true;
+    }
+
+    public bool ActivatePowerUp(RunnerPowerUp.Kind kind, float duration)
+    {
+        if (!isPlaying || training || duration <= 0f) return false;
+
+        switch (kind)
+        {
+            case RunnerPowerUp.Kind.Shield:
+                shieldUntil = Mathf.Max(shieldUntil, Time.time + duration);
+                break;
+            case RunnerPowerUp.Kind.DoubleCoins:
+                doubleCoinsUntil = Mathf.Max(doubleCoinsUntil, Time.time + duration);
+                break;
+            default:
+                return false;
+        }
+
+        audioPlayer?.Play(RunnerAudio.Cue.PracticeClear);
+        UpdatePowerUpUI();
+        return true;
+    }
+
+    public bool HitObstacle()
+    {
+        if (!isPlaying) return false;
+        if (shieldUntil <= Time.time)
+        {
+            GameOver();
+            return false;
+        }
+
+        shieldUntil = 0f;
+        audioPlayer?.Play(RunnerAudio.Cue.Impact);
+        UpdatePowerUpUI();
+        return true;
+    }
+
+    private void UpdatePowerUpUI()
+    {
+        if (powerUpText == null) return;
+
+        int shield = Mathf.Max(0, Mathf.CeilToInt(shieldUntil - Time.time));
+        int doubleCoins = Mathf.Max(0, Mathf.CeilToInt(doubleCoinsUntil - Time.time));
+        if (displayedShield == shield && displayedDoubleCoins == doubleCoins) return;
+
+        displayedShield = shield;
+        displayedDoubleCoins = doubleCoins;
+        powerUpText.transform.parent.gameObject.SetActive(shield > 0 || doubleCoins > 0);
+        if (shield > 0 && doubleCoins > 0)
+            powerUpText.text = $"<color=#83ECE9>SHIELD {shield}s</color>    <color=#FFD36C>COINS ×2 {doubleCoins}s</color>";
+        else if (shield > 0)
+            powerUpText.text = $"<color=#83ECE9>SHIELD {shield}s</color>";
+        else if (doubleCoins > 0)
+            powerUpText.text = $"<color=#FFD36C>COINS ×2 {doubleCoins}s</color>";
     }
 
     public void GameOver()
@@ -226,12 +305,12 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        if (state == RunState.Paused || state == RunState.GameOver) Reload(true);
+        if (!SettingsOpen && (state == RunState.Paused || state == RunState.GameOver)) Reload(true);
     }
 
     public void GoToMenu()
     {
-        if (state == RunState.Paused || state == RunState.GameOver) Reload(false);
+        if (!SettingsOpen && (state == RunState.Paused || state == RunState.GameOver)) Reload(false);
     }
 
     private void Reload(bool startImmediately)
@@ -244,6 +323,7 @@ public class GameManager : MonoBehaviour
 
     public void QuitGame()
     {
+        if (state != RunState.Menu || SettingsOpen) return;
         PlayerPrefs.Save();
         Application.Quit();
 #if UNITY_EDITOR
@@ -264,7 +344,7 @@ public class GameManager : MonoBehaviour
         if (pausePanel != null) pausePanel.SetActive(next == RunState.Paused);
         if (gameOverPanel != null) gameOverPanel.SetActive(next == RunState.GameOver);
         if (hintRoot != null) hintRoot.SetActive(isPlaying && !preparedPractice && elapsed <= 9f);
-        practice?.SetVisible(isPlaying && training);
+        practice?.SetVisible(isPlaying && (training || practiceClearUntil > Time.time));
         if (isPlaying && training) practice?.ShowGuide(player.transform.position.z);
     }
 
@@ -278,6 +358,7 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUI()
     {
+        UpdatePowerUpUI();
         if (!uiDirty) return;
         uiDirty = false;
         if (coinText != null) coinText.text = $"COINS  {coins:N0}";

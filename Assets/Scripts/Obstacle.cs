@@ -28,7 +28,8 @@ public class Obstacle : MonoBehaviour
     {
         if (other.GetComponentInParent<PlayerController>() != null)
         {
-            if (GameManager.Instance != null) GameManager.Instance.GameOver();
+            if (GameManager.Instance?.HitObstacle() == true && obstacleBox != null)
+                obstacleBox.enabled = false;
         }
     }
 }

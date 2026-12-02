@@ -4,14 +4,17 @@ public sealed class RunnerAudio : MonoBehaviour
 {
     public enum Cue { Step, Lane, Jump, Land, Slide, Coin, Signal, Impact, Button, PracticeClear }
 
+    [Header("Nguồn phát")]
     [SerializeField] private AudioSource effects;
     [SerializeField] private AudioSource music;
+    [Header("Bước chân và di chuyển")]
     [SerializeField] private AudioClip stepA;
     [SerializeField] private AudioClip stepB;
     [SerializeField] private AudioClip lane;
     [SerializeField] private AudioClip jump;
     [SerializeField] private AudioClip landing;
     [SerializeField] private AudioClip slide;
+    [Header("Vật phẩm, giao diện và tín hiệu")]
     [SerializeField] private AudioClip coin;
     [SerializeField] private AudioClip signal;
     [SerializeField] private AudioClip impact;

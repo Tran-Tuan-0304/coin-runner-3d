@@ -3,15 +3,22 @@ using UnityEngine;
 
 public class TrackSpawner : MonoBehaviour
 {
+    [Header("Đoạn đường")]
     public GameObject[] segmentPrefabs;
+    [Tooltip("Thứ tự: đoạn đổi làn và nhảy, sau đó đến đoạn trượt.")]
     public GameObject[] practicePrefabs;
+    [Header("Tham chiếu")]
     public Transform player;
+    [Header("Sinh và thu hồi đoạn đường")]
     public float segmentLength = 50f;
+    [Tooltip("Vị trí Z của đoạn đầu tiên. Đoạn tập bắt đầu tại Z = 0.")]
     public float startZ = -50f;
+    [Tooltip("Số đoạn đường cần chuẩn bị trước mặt nhân vật.")]
     public int segmentsAhead = 3;
     public float removeDistance = 60f;
 
     private float nextSpawnZ;
+    private int previousSegmentIndex = -1;
     private bool prepared;
     private bool usePractice;
     public bool HasPracticeRoute => practicePrefabs != null && practicePrefabs.Length == 2 &&
@@ -40,6 +47,7 @@ public class TrackSpawner : MonoBehaviour
         activeSegments.Clear();
         prepared = true;
         nextSpawnZ = startZ;
+        previousSegmentIndex = -1;
         SpawnWhileNeeded();
     }
 
@@ -56,15 +64,26 @@ public class TrackSpawner : MonoBehaviour
 
         while (nextSpawnZ < player.position.z + segmentLength * segmentsAhead)
         {
-            int index = Random.Range(0, segmentPrefabs.Length);
             int position = Mathf.RoundToInt(nextSpawnZ / segmentLength);
             GameObject prefab = usePractice && position >= 0 && position < practicePrefabs.Length
                 ? practicePrefabs[position]
-                : segmentPrefabs[index];
+                : NextRegularSegment();
             GameObject seg = Instantiate(prefab, new Vector3(0f, 0f, nextSpawnZ), Quaternion.identity, transform);
             activeSegments.Add(seg);
             nextSpawnZ += segmentLength;
         }
+    }
+
+    private GameObject NextRegularSegment()
+    {
+        int count = segmentPrefabs.Length;
+        int index = previousSegmentIndex < 0 || count == 1
+            ? Random.Range(0, count)
+            : Random.Range(0, count - 1);
+        if (count > 1 && previousSegmentIndex >= 0 && index >= previousSegmentIndex)
+            index++;
+        previousSegmentIndex = index;
+        return segmentPrefabs[index];
     }
 
     void RemoveOldSegments()
