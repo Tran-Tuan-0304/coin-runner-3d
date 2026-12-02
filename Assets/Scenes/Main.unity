@@ -4845,6 +4845,7 @@ MonoBehaviour:
   startZ: -50
   segmentsAhead: 3
   removeDistance: 60
+  powerUpGapSegments: 1
 --- !u!1 &979420513
 GameObject:
   m_ObjectHideFlags: 0

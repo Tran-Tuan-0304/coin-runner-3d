@@ -34,7 +34,7 @@ Có bốn mẫu đường chạy thường. Hai mẫu mới có xe đẩy bảo 
 - **Khiên** đỡ một cú va chạm trong vòng 12 giây.
 - **Xu ×2** nhân đôi lượng xu nhặt được trong 10 giây.
 
-HUD hiển thị số giây còn lại của từng hiệu ứng.
+HUD hiển thị số giây còn lại của từng hiệu ứng. Giữa hai đoạn có Khiên hoặc Xu ×2 luôn có ít nhất một đoạn đường không có vật phẩm hỗ trợ.
 
 ## Cấu trúc
 

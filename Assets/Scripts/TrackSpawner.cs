@@ -17,7 +17,12 @@ public class TrackSpawner : MonoBehaviour
     public int segmentsAhead = 3;
     public float removeDistance = 60f;
 
+    [Header("Vật phẩm hỗ trợ")]
+    [SerializeField, Min(1), Tooltip("Số đoạn không có vật phẩm sau một đoạn có Khiên hoặc Xu ×2.")]
+    private int powerUpGapSegments = 1;
+
     private float nextSpawnZ;
+    private int nextPowerUpSegment;
     private int previousSegmentIndex = -1;
     private bool prepared;
     private bool usePractice;
@@ -48,6 +53,7 @@ public class TrackSpawner : MonoBehaviour
         prepared = true;
         nextSpawnZ = startZ;
         previousSegmentIndex = -1;
+        nextPowerUpSegment = 0;
         SpawnWhileNeeded();
     }
 
@@ -65,12 +71,28 @@ public class TrackSpawner : MonoBehaviour
         while (nextSpawnZ < player.position.z + segmentLength * segmentsAhead)
         {
             int position = Mathf.RoundToInt(nextSpawnZ / segmentLength);
-            GameObject prefab = usePractice && position >= 0 && position < practicePrefabs.Length
+            bool isPracticeSegment = usePractice && position >= 0 && position < practicePrefabs.Length;
+            GameObject prefab = isPracticeSegment
                 ? practicePrefabs[position]
                 : NextRegularSegment();
             GameObject seg = Instantiate(prefab, new Vector3(0f, 0f, nextSpawnZ), Quaternion.identity, transform);
+            if (!isPracticeSegment) ConfigurePowerUp(seg, position);
             activeSegments.Add(seg);
             nextSpawnZ += segmentLength;
+        }
+    }
+
+    private void ConfigurePowerUp(GameObject segment, int position)
+    {
+        foreach (RunnerPowerUp powerUp in segment.GetComponentsInChildren<RunnerPowerUp>())
+        {
+            if (position < nextPowerUpSegment)
+            {
+                powerUp.gameObject.SetActive(false);
+                continue;
+            }
+
+            nextPowerUpSegment = position + Mathf.Max(1, powerUpGapSegments) + 1;
         }
     }
 
