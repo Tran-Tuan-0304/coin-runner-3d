@@ -19,7 +19,7 @@ public class TrackSpawner : MonoBehaviour
 
     [Header("Vật phẩm hỗ trợ")]
     [SerializeField, Min(1), Tooltip("Số đoạn không có vật phẩm sau một đoạn có Khiên hoặc Xu ×2.")]
-    private int powerUpGapSegments = 1;
+    private int powerUpGapSegments = 2;
 
     private float nextSpawnZ;
     private int nextPowerUpSegment;

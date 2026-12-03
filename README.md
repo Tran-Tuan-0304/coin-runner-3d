@@ -29,12 +29,12 @@ Ga tập tự hiển thị hướng dẫn theo bàn phím hoặc thao tác cảm
 
 ## Đường chạy và vật phẩm
 
-Có bốn mẫu đường chạy thường. Hai mẫu mới có xe đẩy bảo trì và rào công trường. Game tránh lặp ngay mẫu vừa xuất hiện. Ga tập hướng dẫn cách đổi làn, nhảy và trượt.
+Có năm mẫu đường chạy thường. Các mẫu có xe đẩy bảo trì, rào công trường và tủ tín hiệu cần đổi làn để né. Game tránh lặp ngay mẫu vừa xuất hiện. Ga tập hướng dẫn cách đổi làn, nhảy và trượt.
 
 - **Khiên** đỡ một cú va chạm trong vòng 12 giây.
 - **Xu ×2** nhân đôi lượng xu nhặt được trong 10 giây.
 
-HUD hiển thị số giây còn lại của từng hiệu ứng. Giữa hai đoạn có Khiên hoặc Xu ×2 luôn có ít nhất một đoạn đường không có vật phẩm hỗ trợ.
+HUD hiển thị số giây còn lại của từng hiệu ứng. Giữa hai đoạn có Khiên hoặc Xu ×2 luôn có ít nhất hai đoạn đường không có vật phẩm hỗ trợ.
 
 ## Cấu trúc
 
@@ -43,4 +43,4 @@ HUD hiển thị số giây còn lại của từng hiệu ứng. Giữa hai đo
 - `Assets/Metro` — Prefab nhân vật, đoạn đường, ga hướng dẫn, mesh, vật liệu và âm thanh.
 - `Packages` và `ProjectSettings` — Cấu hình và phụ thuộc của dự án Unity.
 
-Trong Hierarchy, mở **Gameplay → TrackSpawner → Editor Preview** để xem hai mẫu đường mới trước khi Play. Hai nhóm còn lại là **Environment** và **Interface**. Trong Project, mở **Assets → Metro → Prefabs** để xem các thư mục **Characters**, **Practice**, **Track**, **Obstacles** và **PowerUps**.
+Trong Hierarchy, mở **Gameplay → TrackSpawner → Editor Preview** để xem ba mẫu đường trước khi Play. Hai nhóm còn lại là **Environment** và **Interface**. Trong Project, mở **Assets → Metro → Prefabs** để xem các thư mục **Characters**, **Practice**, **Track**, **Obstacles** và **PowerUps**.
