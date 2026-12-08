@@ -300,16 +300,22 @@ public class GameManager : MonoBehaviour
 
         audioPlayer?.Play(RunnerAudio.Cue.Impact);
         UpdateScore();
-        int best = PlayerPrefs.GetInt("BestScore", 0);
-        if (score > best)
+        int previousBest = PlayerPrefs.GetInt("BestScore", 0);
+        bool newBest = !PlayerPrefs.HasKey("BestScore") || score > previousBest;
+        if (newBest)
         {
-            best = score;
-            PlayerPrefs.SetInt("BestScore", best);
+            PlayerPrefs.SetInt("BestScore", score);
             PlayerPrefs.Save();
         }
 
         if (finalScoreText != null)
-            finalScoreText.text = $"SCORE  {score:N0}\nBEST  {best:N0}";
+        {
+            int best = Mathf.Max(previousBest, score);
+            string result = newBest ? "NEW PERSONAL BEST" :
+                score == best ? "BEST TIED  ·  1 POINT TO BEAT IT" :
+                $"{(long)best - score + 1:N0} POINTS TO BEAT YOUR BEST";
+            finalScoreText.text = $"SCORE  {score:N0}    BEST  {best:N0}\n<size=76%>{result}</size>";
+        }
         SetState(RunState.GameOver);
     }
 

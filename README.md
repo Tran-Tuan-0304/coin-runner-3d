@@ -25,6 +25,10 @@ Game chạy vô tận ba làn trong ga metro, phát triển bằng Unity và C#.
 
 Ga tập tự hiển thị hướng dẫn theo bàn phím hoặc thao tác cảm ứng đang dùng.
 
+Mũi tên trên mặt thanh chắn chỉ thao tác cần làm. Mũi tên hướng lên báo nhảy qua rào thấp, mũi tên hướng xuống báo trượt dưới thanh ngang. Trên rào chắn cả đường, mỗi làn đều có biển riêng.
+
+Ở màn Game Over, **SCORE** là điểm lượt vừa chơi và **BEST** là kỷ lục cá nhân đã lưu trên máy hoặc trình duyệt đang dùng. Game báo khi lập hoặc hòa kỷ lục. Nếu điểm thấp hơn, game cho biết cần thêm bao nhiêu điểm để vượt kỷ lục một điểm.
+
 Game tự tạm dừng khi mất tiêu điểm hoặc khi điện thoại đưa ứng dụng xuống nền. Chọn **Resume** để chạy tiếp. Mặt xu dùng vật liệu vàng bóng riêng, với vành hổ phách để dễ nhận ra khi xoay.
 
 Điểm bằng phần nguyên của quãng đường cộng 10 điểm cho mỗi xu. **Settings** ở menu chính và màn hình Pause cho phép chỉnh riêng nhạc và hiệu ứng.
