@@ -6,12 +6,17 @@ Game chạy vô tận ba làn trong ga metro, phát triển bằng Unity và C#.
 
 [Bản Web Coin Runner 3D](https://tran-tuan-0304.github.io/coin-runner-3d/) chạy trên GitHub Pages. Trên điện thoại, mở bằng Chrome trên Android hoặc Safari trên iPhone và xoay ngang để dễ quan sát đường chạy.
 
+## Bản cài tiếng Việt
+
+- Android 8.0 trở lên, ARM 64-bit. Tải và mở file cài trên điện thoại. [Tải APK](https://tran-tuan-0304.github.io/coin-runner-3d/downloads/Coin-Runner-3D-VI.apk)
+- Windows 64-bit. Giải nén toàn bộ file ZIP rồi mở `Coin Runner 3D.exe`. [Tải bản Windows](https://tran-tuan-0304.github.io/coin-runner-3d/downloads/Coin-Runner-3D-VI-Windows.zip)
+
 ## Chạy dự án
 
 1. Clone repo hoặc tải mã nguồn rồi giải nén.
 2. Trong Unity Hub, thêm thư mục chứa `Assets`, `Packages` và `ProjectSettings`.
 3. Mở bằng **Unity 6000.6.5f1**, chờ Unity nhập tài nguyên và các gói.
-4. Mở cảnh `Assets/Scenes/Main.unity`, bấm **Play**, rồi chọn **Start Run** hoặc **Practice**.
+4. Mở cảnh `Assets/Scenes/Main.unity`, bấm **Play**, rồi chọn **Bắt đầu** hoặc **Ga tập**.
 
 ## Điều khiển
 
@@ -20,18 +25,18 @@ Game chạy vô tận ba làn trong ga metro, phát triển bằng Unity và C#.
 | Đổi làn | A / D hoặc ← / → | Vuốt trái / phải |
 | Nhảy qua rào vàng | Space, W hoặc ↑ | Vuốt lên |
 | Trượt dưới thanh xanh | S hoặc ↓ | Vuốt xuống |
-| Tạm dừng hoặc tiếp tục | P hoặc Esc | Nút Pause / Resume |
-| Chơi lại khi kết thúc | R hoặc nút Run Again | Nút Run Again |
+| Tạm dừng hoặc tiếp tục | P hoặc Esc | Nút Dừng / Tiếp tục |
+| Chơi lại khi kết thúc | R hoặc nút Run Again | Nút Chơi lại |
 
 Ga tập tự hiển thị hướng dẫn theo bàn phím hoặc thao tác cảm ứng đang dùng.
 
 Mũi tên trên mặt thanh chắn chỉ thao tác cần làm. Mũi tên hướng lên báo nhảy qua rào thấp, mũi tên hướng xuống báo trượt dưới thanh ngang. Trên rào chắn cả đường, mỗi làn đều có biển riêng.
 
-Ở màn Game Over, **SCORE** là điểm lượt vừa chơi và **BEST** là kỷ lục cá nhân đã lưu trên máy hoặc trình duyệt đang dùng. Game báo khi lập hoặc hòa kỷ lục. Nếu điểm thấp hơn, game cho biết cần thêm bao nhiêu điểm để vượt kỷ lục một điểm.
+Ở màn kết thúc, **ĐIỂM** là điểm lượt vừa chơi và **KỶ LỤC** là kỷ lục cá nhân đã lưu trên máy hoặc trình duyệt đang dùng. Game báo khi lập hoặc hòa kỷ lục. Nếu điểm thấp hơn, game cho biết cần thêm bao nhiêu điểm để vượt kỷ lục một điểm.
 
-Game tự tạm dừng khi mất tiêu điểm hoặc khi điện thoại đưa ứng dụng xuống nền. Chọn **Resume** để chạy tiếp. Mặt xu dùng vật liệu vàng bóng riêng, với vành hổ phách để dễ nhận ra khi xoay.
+Game tự tạm dừng khi mất tiêu điểm hoặc khi điện thoại đưa ứng dụng xuống nền. Chọn **Tiếp tục** để chạy tiếp. Mặt xu dùng vật liệu vàng bóng riêng, với vành hổ phách để dễ nhận ra khi xoay.
 
-Điểm bằng phần nguyên của quãng đường cộng 10 điểm cho mỗi xu. **Settings** ở menu chính và màn hình Pause cho phép chỉnh riêng nhạc và hiệu ứng.
+Điểm bằng phần nguyên của quãng đường cộng 10 điểm cho mỗi xu. **Cài đặt** ở menu chính và màn hình tạm dừng cho phép chỉnh riêng nhạc và hiệu ứng.
 
 ## Đường chạy và vật phẩm
 

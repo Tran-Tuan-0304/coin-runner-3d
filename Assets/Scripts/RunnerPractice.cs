@@ -36,33 +36,33 @@ public sealed class RunnerPractice : MonoBehaviour
         switch (step)
         {
             case 0:
-                title.text = "1 / 3   CHANGE LANES";
+                title.text = "1 / 3   ĐỔI LÀN";
                 details.text = hasTouch
-                    ? "Swipe left or right. Follow the coins past the red crate."
-                    : "Press A / D or Left / Right. Follow the coins past the red crate.";
+                    ? "Vuốt sang trái hoặc phải. Bám theo hàng xu để né thùng đỏ."
+                    : "Nhấn A / D hoặc ← / →. Bám theo hàng xu để né thùng đỏ.";
                 break;
             case 1:
-                title.text = "2 / 3   JUMP";
+                title.text = "2 / 3   NHẢY";
                 details.text = hasTouch
-                    ? "Swipe up when your feet reach the gold line."
-                    : "Press Space when your feet reach the gold line.";
+                    ? "Vuốt lên khi chân chạm vạch vàng."
+                    : "Nhấn Space khi chân chạm vạch vàng.";
                 break;
             case 2:
-                title.text = "3 / 3   SLIDE";
+                title.text = "3 / 3   TRƯỢT";
                 details.text = hasTouch
-                    ? "Swipe down at the teal line to go under the gate."
-                    : "Press S or Down at the teal line to go under the gate.";
+                    ? "Vuốt xuống ở vạch xanh để trượt dưới thanh chắn."
+                    : "Nhấn S hoặc ↓ ở vạch xanh để trượt dưới thanh chắn.";
                 break;
             default:
-                title.text = "REACH THE EXIT";
-                details.text = "Keep running to the end of the practice station.";
+                title.text = "ĐẾN LỐI RA";
+                details.text = "Chạy tiếp đến cuối ga tập.";
                 break;
         }
     }
 
     public void ShowComplete()
     {
-        title.text = "PRACTICE COMPLETE";
-        details.text = "The next section speeds up. Keep running and collect coins.";
+        title.text = "HOÀN THÀNH GA TẬP";
+        details.text = "Đoạn tiếp theo sẽ nhanh hơn. Hãy chạy tiếp và nhặt xu.";
     }
 }

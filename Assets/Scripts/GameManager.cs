@@ -88,7 +88,7 @@ public class GameManager : MonoBehaviour
         startZ = player.transform.position.z;
         player.forwardSpeed = baseSpeed;
         if (menuBestText != null)
-            menuBestText.text = $"BEST  {PlayerPrefs.GetInt("BestScore", 0):N0}";
+            menuBestText.text = $"KỶ LỤC  {PlayerPrefs.GetInt("BestScore", 0):N0}";
 
         bool restart = skipMenu;
         bool requestedPractice = restart ? restartPractice : PlayerPrefs.GetInt(PracticeKey, 0) == 0;
@@ -133,7 +133,7 @@ public class GameManager : MonoBehaviour
         if (controlsHint != null)
         {
             string hint = PlayerController.UsesTouchControls
-                ? "SWIPE LEFT / RIGHT TO MOVE     UP TO JUMP     DOWN TO SLIDE"
+                ? "VUỐT NGANG ĐỔI LÀN    LÊN ĐỂ NHẢY    XUỐNG ĐỂ TRƯỢT"
                 : keyboardHint;
             if (controlsHint.text != hint) controlsHint.text = hint;
         }
@@ -287,11 +287,11 @@ public class GameManager : MonoBehaviour
         displayedDoubleCoins = doubleCoins;
         powerUpText.transform.parent.gameObject.SetActive(shield > 0 || doubleCoins > 0);
         if (shield > 0 && doubleCoins > 0)
-            powerUpText.text = $"<color=#83ECE9>SHIELD {shield}s</color>    <color=#FFD36C>COINS ×2 {doubleCoins}s</color>";
+            powerUpText.text = $"<color=#83ECE9>KHIÊN {shield} giây</color>    <color=#FFD36C>XU ×2 {doubleCoins} giây</color>";
         else if (shield > 0)
-            powerUpText.text = $"<color=#83ECE9>SHIELD {shield}s</color>";
+            powerUpText.text = $"<color=#83ECE9>KHIÊN {shield} giây</color>";
         else if (doubleCoins > 0)
-            powerUpText.text = $"<color=#FFD36C>COINS ×2 {doubleCoins}s</color>";
+            powerUpText.text = $"<color=#FFD36C>XU ×2 {doubleCoins} giây</color>";
     }
 
     public void GameOver()
@@ -311,10 +311,10 @@ public class GameManager : MonoBehaviour
         if (finalScoreText != null)
         {
             int best = Mathf.Max(previousBest, score);
-            string result = newBest ? "NEW PERSONAL BEST" :
-                score == best ? "BEST TIED  ·  1 POINT TO BEAT IT" :
-                $"{(long)best - score + 1:N0} POINTS TO BEAT YOUR BEST";
-            finalScoreText.text = $"SCORE  {score:N0}    BEST  {best:N0}\n<size=76%>{result}</size>";
+            string result = newBest ? "KỶ LỤC CÁ NHÂN MỚI" :
+                score == best ? "HÒA KỶ LỤC  ·  THÊM 1 ĐIỂM ĐỂ VƯỢT" :
+                $"{(long)best - score + 1:N0} ĐIỂM NỮA ĐỂ PHÁ KỶ LỤC";
+            finalScoreText.text = $"ĐIỂM  {score:N0}    KỶ LỤC  {best:N0}\n<size=76%>{result}</size>";
         }
         SetState(RunState.GameOver);
     }
@@ -377,8 +377,8 @@ public class GameManager : MonoBehaviour
         UpdatePowerUpUI();
         if (!uiDirty) return;
         uiDirty = false;
-        if (coinText != null) coinText.text = $"COINS  {coins:N0}";
-        if (distanceText != null) distanceText.text = $"{meters:N0} M";
-        if (scoreText != null) scoreText.text = $"SCORE  {score:N0}";
+        if (coinText != null) coinText.text = $"XU  {coins:N0}";
+        if (distanceText != null) distanceText.text = $"{meters:N0} m";
+        if (scoreText != null) scoreText.text = $"ĐIỂM  {score:N0}";
     }
 }
