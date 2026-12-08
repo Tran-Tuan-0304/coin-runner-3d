@@ -210,6 +210,16 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus) Pause();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) Pause();
+    }
+
     public void Pause()
     {
         if (isPlaying) SetState(RunState.Paused);

@@ -25,6 +25,8 @@ Game chạy vô tận ba làn trong ga metro, phát triển bằng Unity và C#.
 
 Ga tập tự hiển thị hướng dẫn theo bàn phím hoặc thao tác cảm ứng đang dùng.
 
+Game tự tạm dừng khi mất tiêu điểm hoặc khi điện thoại đưa ứng dụng xuống nền. Chọn **Resume** để chạy tiếp. Mặt xu dùng vật liệu vàng bóng riêng, với vành hổ phách để dễ nhận ra khi xoay.
+
 Điểm bằng phần nguyên của quãng đường cộng 10 điểm cho mỗi xu. **Settings** ở menu chính và màn hình Pause cho phép chỉnh riêng nhạc và hiệu ứng.
 
 ## Đường chạy và vật phẩm
